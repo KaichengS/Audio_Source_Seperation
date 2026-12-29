@@ -2,7 +2,7 @@
 
 As a musician, I wanted to mute one instrument in a recording so I could practice its part. This project tackles the first question behind that idea. **Which instruments can a model hear when several are playing together?**
 
-[Open the classification notebook](AudioProjectClassification_v2.ipynb) · [OpenMIC-2018 dataset](https://github.com/cosmir/openmic-2018)
+[Open the classification notebook](InstrumentClassification.ipynb) · [OpenMIC-2018 dataset](https://github.com/cosmir/openmic-2018)
 
 The model predicts instrument presence across 20 categories, including voice. Isolating individual audio tracks remains a future goal.
 
@@ -45,18 +45,13 @@ Clarinet accuracy reached 79.1%, yet the detector found only 8 of 137 positive c
 Use Python 3 in a virtual environment. From the repository root, install the notebook dependencies and launch JupyterLab.
 
 ```bash
-python -m pip install numpy pandas scikit-learn matplotlib jupyterlab
+python -m pip install -r requirements.txt
 python -m jupyterlab
 ```
 
 1. Download and extract [OpenMIC-2018](https://zenodo.org/records/1432913). Keep the dataset local. The notebook reads `openmic-2018.npz`, `class-map.json` and the official split files inside `partitions/`. Raw audio is unnecessary for this baseline.
 2. Place the extracted `openmic-2018` folder beside the notebook or edit `ROOT` in the first code cell.
-3. Open the v2 notebook and run all cells. If the clip IDs use NumPy object arrays, verify the archive came from the trusted original dataset before setting `TRUST_OPENMIC = True`. Loading pickled data can execute code.
+3. Open `InstrumentClassification.ipynb` and run all cells. If the clip IDs use NumPy object arrays, verify the archive came from the trusted original dataset before setting `TRUST_OPENMIC = True`. Loading pickled data can execute code.
 4. Check the split counts above, the per-instrument table and the F1 plot. To export the scores and individual predictions, set `SAVE_RESULTS = True` and rerun the last cell.
-
-## Earlier experiments
-
-- [Spectrogram exploration](InspiritAudioProject.ipynb) uses Librosa to explore Mel spectrograms and PCA.
-- [Original classifier](AudioProjectClassification.ipynb) records early experiments. Its training cell used an unverified target array instead of the instrument label matrix. The historical 100% score is invalid. Use v2 for evaluation.
 
 Dataset credit goes to Humphrey, Durand and McFee, *OpenMIC-2018: An Open Data-set for Multiple Instrument Recognition* (ISMIR 2018).
